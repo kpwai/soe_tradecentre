@@ -93,147 +93,226 @@
     }
 
     /* ============================================================
-   Latest News ticker (Home page, right column)
-   SMU Centre for Research on International Trade
-   ============================================================ */
+       Latest News ticker (Home page, right column)
+       SMU Centre for Research on International Trade
+       Clean news-feed style: source on top, headline, date + category below
+       ============================================================ */
 
-/* Card around the ticker: white, navy top edge, soft shadow */
-.news {
-  background: #ffffff;
-  border: 1px solid #e3e8ef;
-  border-top: 4px solid #003366;
-  border-radius: 8px;
-  padding: 1rem 1rem 0.5rem;
-  box-shadow: 0 4px 14px rgba(0, 51, 102, 0.08);
-  /* Optional: uncomment if the box sits in a grid/flex row and should
-     only be as tall as its content instead of stretching */
-  /* align-self: start; */
-}
+    .news {
+      /* SMU colours: change these to retune the whole block */
+      --news-navy: #151c55;         /* SMU blue */
+      --news-gold: #8a704c;         /* SMU gold (muted bronze) */
+      --news-text: #1f2333;
+      --news-muted: #626779;
+      --news-line: #e3e5ee;
+      --news-hover: #f4f5fa;
+      --news-font: "Google Sans", "Roboto", system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
 
-/* Heading with a pulsing gold "live" dot */
-.news h2 {
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
-  font-size: 1.2rem;
-  color: #003366;
-  margin: 0 0 0.85rem;
-}
-.news h2::before {
-  content: "";
-  flex: none;
-  width: 0.6rem;
-  height: 0.6rem;
-  border-radius: 50%;
-  background: #ffcc00;
-  animation: news-pulse 2s ease-out infinite;
-}
-@keyframes news-pulse {
-  0%   { box-shadow: 0 0 0 0 rgba(255, 204, 0, 0.7); }
-  70%  { box-shadow: 0 0 0 0.55rem rgba(255, 204, 0, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(255, 204, 0, 0); }
-}
+      align-self: start;            /* only as tall as its content */
+      background: #ffffff;
+      border: 1px solid var(--news-line);
+      border-radius: 16px;
+      padding: 1.1rem 1.25rem 0.4rem;
+      font-family: var(--news-font);
+      color: var(--news-text);
+      min-width: 0;                 /* lets long text wrap inside the grid column */
+    }
 
-/* Scrolling window. overflow: hidden is REQUIRED here: it hides the
-   headlines above and below the window while the list scrolls.
-   Its height is set by news-ticker.js. */
-.news-ticker {
-  overflow: hidden;
-  position: relative;
-}
+    /* Heading */
+    .news h2 {
+      position: relative;
+      margin: 0;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid var(--news-line);
+      font-family: var(--news-font);
+      font-size: 1.25rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: var(--news-navy);
+    }
+    /* Short SMU-gold accent under the heading */
+    .news h2::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -1px;
+      width: 3rem;
+      height: 3px;
+      background: var(--news-gold);
+    }
 
-/* Soft fade at the bottom edge while scrolling */
-.news-ticker.is-ticking {
-  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 1.75rem), transparent);
-          mask-image: linear-gradient(to bottom, #000 calc(100% - 1.75rem), transparent);
-}
+    /* Scrolling window. overflow: hidden is REQUIRED here: it hides the
+       items above and below the window while the list scrolls.
+       Its height is set by the script at the bottom of the page. */
+    .news-ticker {
+      overflow: hidden;
+      position: relative;
+    }
 
-.news-ticker ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
+    /* Soft fade at the bottom edge while scrolling */
+    .news-ticker.is-ticking {
+      -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 2rem), transparent);
+              mask-image: linear-gradient(to bottom, #000 calc(100% - 2rem), transparent);
+    }
 
-/* Added by news-ticker.js once the ticker starts scrolling */
-.news-ticker.is-ticking ul {
-  position: absolute;
-  left: 0;
-  right: 0;
-}
+    .news-ticker ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
 
-/* Each item is a small card with a coloured left edge */
-.news-ticker li {
-  background: #f5f8fc;
-  border-left: 4px solid #003366;
-  border-radius: 6px;
-  padding: 0.55rem 0.75rem 0.6rem;
-  margin-bottom: 0.55rem;
-  line-height: 1.35;
-  transition: background-color 0.2s;
-}
-.news-ticker li:hover {
-  background: #eaf1f9;
-}
+    /* Added by the script once the ticker starts scrolling */
+    .news-ticker.is-ticking ul {
+      position: absolute;
+      left: 0;
+      right: 0;
+    }
+    /* Copies used only for the seamless loop; hidden when not scrolling */
+    .news-ticker:not(.is-ticking) .ticker-clone {
+      display: none;
+    }
 
-/* Top line: type tag + source + date */
-.news-ticker .meta {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-  font-size: 0.78rem;
-  color: #5f6b7a;
-  margin-bottom: 0.2rem;
-}
+    /* ---------- News item: plain rows separated by thin lines ---------- */
+    .news-ticker li {
+      --cat: var(--news-navy);      /* category colour, set per type below */
 
-.news-ticker .tag {
-  font-size: 0.66rem;
-  font-weight: bold;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  padding: 0.1rem 0.45rem;
-  border-radius: 999px;
-  background: #dfe8f3;
-  color: #003366;
-}
+      position: relative;
+      padding: 0.85rem 0.5rem;
+      border-bottom: 1px solid var(--news-line);
+      transition: background-color 0.2s ease;
+    }
+    .news-ticker li:hover,
+    .news-ticker li:focus-within {
+      background: var(--news-hover);
+    }
 
-/* Headline */
-.news-ticker a,
-.news-ticker .title {
-  display: block;
-  color: #003366;
-  font-weight: 600;
-  text-decoration: none;
-}
-.news-ticker a:hover,
-.news-ticker a:focus {
-  text-decoration: underline;
-}
-.news-ticker a::after {
-  content: " \2197";          /* ↗ marks an outside link */
-  font-size: 0.8em;
-  color: #8a96a6;
-}
+    /* Category colours (used for the small category text) */
+    .news-ticker li.media     { --cat: var(--news-navy); }   /* SMU blue */
+    .news-ticker li.event     { --cat: var(--news-gold); }   /* SMU gold */
+    .news-ticker li.research  { --cat: #2f6f73; }            /* muted teal */
+    .news-ticker li.highlight { --cat: #4b5a9a; }            /* lighter SMU blue */
 
-/* Item types */
-.news-ticker li.event    { border-left-color: #ffcc00; }
-.news-ticker li.event .tag    { background: #fff1b8; color: #6b4e00; }
+    /* Source line: small logo + publisher name */
+    .news-ticker .source {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin-bottom: 0.35rem;
+      font-size: 0.74rem;
+      font-weight: 500;
+      color: var(--news-text);
+    }
+    .news-ticker .source img {
+      width: 14px;
+      height: 14px;
+      flex: none;
+      border-radius: 3px;
+      object-fit: contain;
+    }
 
-.news-ticker li.research { border-left-color: #2a7f62; }
-.news-ticker li.research .tag { background: #dcefe6; color: #1d5a45; }
+    /* Headline */
+    .news-ticker a,
+    .news-ticker .title {
+      display: block;
+      font-size: 0.95rem;
+      font-weight: 400;
+      line-height: 1.35;
+      color: var(--news-text);
+      text-decoration: none;
+      overflow-wrap: anywhere;
+    }
+    .news-ticker li:hover a,
+    .news-ticker a:focus-visible {
+      color: var(--news-navy);
+      text-decoration: underline;
+      text-decoration-color: var(--news-gold);
+      text-underline-offset: 3px;
+    }
+    .news-ticker a:focus-visible {
+      outline: none;
+    }
+    .news-ticker li:has(a:focus-visible) {
+      outline: 2px solid var(--news-navy);
+      outline-offset: -2px;
+    }
 
-.news-ticker li.highlight {
-  border-left-color: #ffcc00;
-  background: linear-gradient(90deg, #fff3bf 0%, #fffaf0 100%);
-}
-.news-ticker li.highlight .tag { background: #ffcc00; color: #003366; }
-.news-ticker li.highlight .title { font-weight: bold; }
+    /* Whole row is clickable */
+    .news-ticker a::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+    }
 
-/* Pause the ticker on hover / keyboard focus so visitors can read and click */
-.news-ticker:hover ul,
-.news-ticker:focus-within ul {
-  animation-play-state: paused;
-}
+    /* Optional one-sentence summary under the headline (max 2 lines) */
+    .news-ticker .summary {
+      margin: 0.35rem 0 0;
+      font-family: var(--news-font);
+      font-size: 0.8rem;
+      line-height: 1.45;
+      text-align: left;
+      color: var(--news-muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Bottom line: date • category */
+    .news-ticker .meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.5rem;
+      font-size: 0.72rem;
+      color: var(--news-muted);
+    }
+    .news-ticker time {
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .news-ticker .tag {
+      font-weight: 500;
+      color: var(--cat);
+    }
+    .news-ticker .tag::before {
+      content: "\2022";             /* • separator */
+      margin-right: 0.4rem;
+      color: var(--news-muted);
+      font-weight: 400;
+    }
+    .news-ticker .meta > .tag:first-child::before {
+      content: none;                /* no separator when an item has no date */
+    }
+
+    /* Pause the ticker on hover / keyboard focus so visitors can read and click */
+    .news-ticker:hover ul,
+    .news-ticker:focus-within ul {
+      animation-play-state: paused;
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 900px) {
+      .news {
+        align-self: stretch;
+      }
+    }
+    @media (max-width: 480px) {
+      .news {
+        padding: 1rem 0.9rem 0.3rem;
+        border-radius: 12px;
+      }
+      .news h2 {
+        font-size: 1.15rem;
+      }
+      .news-ticker li {
+        padding: 0.75rem 0.35rem;
+      }
+      .news-ticker a,
+      .news-ticker .title {
+        font-size: 0.92rem;
+      }
+    }
 
     footer {
       flex-shrink: 0;
@@ -282,54 +361,71 @@
       <p>The SMU Centre for Research on International Trade promotes research that analyses the complex network of firm-to-firm connections in Singapore and other Asian economies. By analysing how external shocks propagate through these networks, the Centre aims to shed light on Singapore’s integration into the global economy and the ways global shocks influence firm productivity, labor demand, and innovation activities within the country. These insights are crucial for developing strategies to enhance the resilience and competitiveness of Singapore’s economy in an increasingly fast-changing and uncertain global environment.</p>
     </div>
 
-<!-- Latest News ticker (Home page, right column)
-     Requires news-ticker.css and news-ticker.js.
-     To add news: copy one <li> block to the top of the list (newest first).
-     Item types (sets the colour): class="media" (navy), "event" (gold), "research" (green), "highlight" (gold, bold). -->
-<div class="news">
-  <h2>Latest News</h2>
-  <div class="news-ticker">
-    <ul>
-      <li class="media">
-        <span class="meta"><span class="tag">In the news</span>The Straits Times · 18 Nov 2026</span>
-        <a href="https://drive.google.com/file/d/15uc-Wf0SF1r4volT2c1pB8v7qIhxaORJ/view" target="_blank" rel="noopener">Outlook outage: Perils of being overreliant on Google and Microsoft</a>
-      </li>
-      <li class="media">
-        <span class="meta"><span class="tag">In the news</span>BBC · 14 Aug 2026</span>
-        <a href="https://www.bbc.com/news/articles/c78gy6ep3n5o" target="_blank" rel="noopener">US says dozens of countries helped China dodge Trump's tariffs</a>
-      </li>
-      <li class="event">
-        <span class="meta"><span class="tag">Event</span>8-9 Jul 2026</span>
-        <a href="https://economics.smu.edu.sg/events/trade/2026" target="_blank" rel="noopener">HKUST-Fudan-SMU Conference 2026</a>
-      </li>
-      <li class="event">
-        <span class="meta"><span class="tag">Event</span>25-26 May 2026</span>
-        <a href="https://economics.smu.edu.sg/soetrade/events/conference/2026" target="_blank" rel="noopener">2026 SMU Trade Conference</a>
-      </li>
-      <li class="highlight">
-        <span class="meta"><span class="tag">Launch</span>1 Jan 2026</span>
-        <span class="title">Site launched on January 1, 2026.</span>
-      </li>
-      <!--
-      <li class="research">
-        <span class="meta"><span class="tag">Research</span>Asian Management Insights · Jul 2025</span>
-        <a href="https://ccx.smu.edu.sg/ami/issues/volume-12-issue-2/insights/local-insights-global-value-chains?new=1" target="_blank" rel="noopener">Local Insights Into Global Value Chains</a>
-      </li>
-      <li class="research">
-        <span class="meta"><span class="tag">Research</span>Research@SMU · May 2025</span>
-        <a href="https://research.smu.edu.sg/news/2025/may/tracking-effects-trade-shocks" target="_blank" rel="noopener">Tracking the Effects of Trade Shocks</a>
-      </li>
-      <li class="media">
-        <span class="meta"><span class="tag">In the news</span>CNA · 14 Feb 2025</span>
-        <a href="https://www.channelnewsasia.com/cna-insider/big-read/trump-international-trade-tariffs-protectionism-4935876" target="_blank" rel="noopener">Trump 2.0 vs Global Trade: What It Means for Singapore and the World</a>
-      </li>
-      <li class="research">
-        <span class="meta"><span class="tag">Research</span>phys.org · 30 Aug 2024</span>
-        <a href="https://phys.org/news/2024-08-wto-imbalances.html" target="_blank" rel="noopener">Examining WTO system amidst growing trade imbalances</a>
-      </li>-->
-    </ul>
-  </div>
-</div>
+    <!-- Right Column: Latest News ticker
+         To add news: copy one <li> block to the top of the list (newest first).
+         Category (sets the category colour): class="media" (In the news), "event", "research", "highlight".
+         Each item: source (logo + name) on top, headline link, optional <p class="summary">, then date and category.
+         Logo: change domain=... in the image link to the publisher's website. -->
+    <div class="news">
+      <h2>Latest News</h2>
+      <div class="news-ticker">
+        <ul>
+          <li class="media">
+            <div class="source"><img src="https://www.google.com/s2/favicons?domain=bbc.com&amp;sz=32" alt="" onerror="this.remove()">BBC</div>
+            <a href="https://www.bbc.com/news/articles/c893r9ke5p97o" target="_blank" rel="noopener">US announces new tariffs on host of countries including China</a>
+            <p class="summary">SMU&rsquo;s Assoc Prof Chang Pao&#8209;Li: the new levies rest on a &ldquo;stronger legal foundation&rdquo;.</p>
+            <div class="meta"><span class="tag">In the news</span></div>
+          </li>
+          <li class="media">
+            <div class="source"><img src="https://www.google.com/s2/favicons?domain=straitstimes.com&amp;sz=32" alt="" onerror="this.remove()">The Straits Times</div>
+            <a href="https://drive.google.com/file/d/15uc-Wf0SF1r4volT2c1pB8v7qIhxaORJ/view" target="_blank" rel="noopener">Outlook outage: Perils of being overreliant on Google and Microsoft</a>
+            <div class="meta"><time datetime="2026-11-18">18 Nov 2026</time><span class="tag">In the news</span></div>
+          </li>
+          <li class="media">
+            <div class="source"><img src="https://www.google.com/s2/favicons?domain=bbc.com&amp;sz=32" alt="" onerror="this.remove()">BBC</div>
+            <a href="https://www.bbc.com/news/articles/c78gy6ep3n5o" target="_blank" rel="noopener">US says dozens of countries helped China dodge Trump's tariffs</a>
+            <div class="meta"><time datetime="2026-08-14">14 Aug 2026</time><span class="tag">In the news</span></div>
+          </li>
+          <li class="event">
+            <div class="source"><img src="https://www.google.com/s2/favicons?domain=smu.edu.sg&amp;sz=32" alt="" onerror="this.remove()">SMU School of Economics</div>
+            <a href="https://economics.smu.edu.sg/events/trade/2026" target="_blank" rel="noopener">HKUST-Fudan-SMU Conference 2026</a>
+            <div class="meta"><time datetime="2026-07-08">8&ndash;9 Jul 2026</time><span class="tag">Event</span></div>
+          </li>
+          <li class="event">
+            <div class="source"><img src="https://www.google.com/s2/favicons?domain=smu.edu.sg&amp;sz=32" alt="" onerror="this.remove()">SMU School of Economics</div>
+            <a href="https://economics.smu.edu.sg/soetrade/events/conference/2026" target="_blank" rel="noopener">2026 SMU Trade Conference</a>
+            <div class="meta"><time datetime="2026-05-25">25&ndash;26 May 2026</time><span class="tag">Event</span></div>
+          </li>
+          <li class="highlight">
+            <div class="source"><img src="https://www.google.com/s2/favicons?domain=smu.edu.sg&amp;sz=32" alt="" onerror="this.remove()">SMU Centre for Research on International Trade</div>
+            <span class="title">Site launched on January 1, 2026.</span>
+            <div class="meta"><time datetime="2026-01-01">1 Jan 2026</time><span class="tag">Announcement</span></div>
+          </li>
+          <!--
+          <li class="research">
+            <div class="source"><img src="https://www.google.com/s2/favicons?domain=smu.edu.sg&amp;sz=32" alt="" onerror="this.remove()">Asian Management Insights</div>
+            <a href="https://ccx.smu.edu.sg/ami/issues/volume-12-issue-2/insights/local-insights-global-value-chains?new=1" target="_blank" rel="noopener">Local Insights Into Global Value Chains</a>
+            <div class="meta"><time datetime="2025-07">Jul 2025</time><span class="tag">Research</span></div>
+          </li>
+          <li class="research">
+            <div class="source"><img src="https://www.google.com/s2/favicons?domain=smu.edu.sg&amp;sz=32" alt="" onerror="this.remove()">Research@SMU</div>
+            <a href="https://research.smu.edu.sg/news/2025/may/tracking-effects-trade-shocks" target="_blank" rel="noopener">Tracking the Effects of Trade Shocks</a>
+            <div class="meta"><time datetime="2025-05">May 2025</time><span class="tag">Research</span></div>
+          </li>
+          <li class="media">
+            <div class="source"><img src="https://www.google.com/s2/favicons?domain=channelnewsasia.com&amp;sz=32" alt="" onerror="this.remove()">CNA</div>
+            <a href="https://www.channelnewsasia.com/cna-insider/big-read/trump-international-trade-tariffs-protectionism-4935876" target="_blank" rel="noopener">Trump 2.0 vs Global Trade: What It Means for Singapore and the World</a>
+            <div class="meta"><time datetime="2025-02-14">14 Feb 2025</time><span class="tag">In the news</span></div>
+          </li>
+          <li class="research">
+            <div class="source"><img src="https://www.google.com/s2/favicons?domain=phys.org&amp;sz=32" alt="" onerror="this.remove()">phys.org</div>
+            <a href="https://phys.org/news/2024-08-wto-imbalances.html" target="_blank" rel="noopener">Examining WTO system amidst growing trade imbalances</a>
+            <div class="meta"><time datetime="2024-08-30">30 Aug 2024</time><span class="tag">Research</span></div>
+          </li>
+          -->
+        </ul>
+      </div>
+    </div>
   </div>
 
   <footer>
@@ -337,77 +433,104 @@
     <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>-->
   </footer>
 
-  <!-- News ticker: scrolls one headline at a time; works with headlines of any length -->
+  <!-- News ticker: scrolls one item at a time, pauses on hover,
+       and adapts to any number of items and headline lengths -->
   <script>
-    document.addEventListener('DOMContentLoaded', function () {
-      var ticker = document.querySelector('.news-ticker');
-      var ul = ticker && ticker.querySelector('ul');
-      if (!ul) return;
+    (function () {
+      function initNewsTicker() {
+        var ticker = document.querySelector('.news-ticker');
+        var ul = ticker && ticker.querySelector('ul');
+        if (!ul) return;
 
-      var visibleItems = 4;     // how many headlines are shown at once (1 = one at a time)
-      var secondsPerItem = 4;   // how long the list pauses before moving up one headline
+        var visibleItems = 4;        // items shown at once on wider screens
+        var visibleItemsMobile = 3;  // items shown at once on phones
+        var mobileQuery = window.matchMedia('(max-width: 600px)');
+        var secondsPerItem = 4;      // how long the list pauses before moving up one item
 
-      var items = ul.querySelectorAll('li');
-      var n = items.length;
+        var items = ul.querySelectorAll(':scope > li');
+        var n = items.length;
 
-      // If everything already fits, just show the full list with no scrolling.
-      if (n <= visibleItems) return;
+        // Too few items to scroll at any screen size: show the plain list.
+        if (n <= Math.min(visibleItems, visibleItemsMobile)) return;
 
-      ticker.classList.add('is-ticking');
+        // Copy the first few items to the end so the loop wraps around seamlessly
+        var cloneCount = Math.min(Math.max(visibleItems, visibleItemsMobile), n);
+        for (var c = 0; c < cloneCount; c++) {
+          var clone = items[c].cloneNode(true);
+          clone.classList.add('ticker-clone');
+          clone.setAttribute('aria-hidden', 'true');
+          clone.querySelectorAll('a').forEach(function (a) { a.tabIndex = -1; });
+          ul.appendChild(clone);
+        }
 
-      // Copy the first few items to the end so the loop wraps around seamlessly
-      for (var c = 0; c < visibleItems; c++) {
-        var clone = items[c].cloneNode(true);
-        clone.setAttribute('aria-hidden', 'true');
-        clone.querySelectorAll('a').forEach(function (a) { a.tabIndex = -1; });
-        ul.appendChild(clone);
+        var style = document.createElement('style');
+        document.head.appendChild(style);
+        var version = 0;
+
+        // Measure the real height of every item and build the animation from it
+        function build() {
+          var visible = mobileQuery.matches ? visibleItemsMobile : visibleItems;
+
+          if (n <= visible) {                       // everything fits: no scrolling
+            ticker.classList.remove('is-ticking');
+            ticker.style.height = '';
+            ul.style.animationName = '';
+            return;
+          }
+
+          ticker.classList.add('is-ticking');
+          ul.style.animationName = 'none';          // measure from a still list
+
+          var all = ul.querySelectorAll(':scope > li');
+          var tops = [], bottoms = [];
+          for (var i = 0; i < all.length; i++) {
+            tops.push(all[i].offsetTop - all[0].offsetTop);
+            bottoms.push(tops[i] + all[i].offsetHeight);
+          }
+
+          // Window is tall enough for the tallest group of visible items
+          var windowHeight = 0;
+          for (var g = 0; g < n; g++) {
+            windowHeight = Math.max(windowHeight, bottoms[g + visible - 1] - tops[g]);
+          }
+          ticker.style.height = (windowHeight + 4) + 'px';   // +4px room for the hover lift
+
+          var step = 100 / n;
+          var frames = '';
+          for (var k = 0; k < n; k++) {
+            var start = (k * step).toFixed(2);
+            var hold = (k * step + step * 0.8).toFixed(2);
+            frames += start + '% { top: ' + (-tops[k]) + 'px; } ' + hold + '% { top: ' + (-tops[k]) + 'px; } ';
+          }
+          frames += '100% { top: ' + (-tops[n]) + 'px; }';
+
+          version++;
+          var name = 'news-ticker-' + version;
+          style.textContent = '@keyframes ' + name + ' { ' + frames + ' }';
+          // Set the parts separately (not the "animation" shorthand) so the
+          // CSS pause-on-hover rule can still change animation-play-state.
+          ul.style.animationName = name;
+          ul.style.animationDuration = (n * secondsPerItem) + 's';
+          ul.style.animationTimingFunction = 'linear';
+          ul.style.animationIterationCount = 'infinite';
+        }
+
+        build();
+
+        // Items re-wrap when the window is resized, so measure again
+        var resizeTimer;
+        window.addEventListener('resize', function () {
+          clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(build, 200);
+        });
       }
 
-      var style = document.createElement('style');
-      document.head.appendChild(style);
-      var version = 0;
-
-      // Measure the real height of every headline (they can wrap onto
-      // several lines) and build the animation from those measurements.
-      function build() {
-        var all = ul.querySelectorAll('li');
-        var tops = [], bottoms = [];
-        for (var i = 0; i < all.length; i++) {
-          tops.push(all[i].offsetTop - all[0].offsetTop);
-          bottoms.push(tops[i] + all[i].offsetHeight);
-        }
-
-        // Window is tall enough for the tallest group of visible headlines
-        var windowHeight = 0;
-        for (var g = 0; g < n; g++) {
-          windowHeight = Math.max(windowHeight, bottoms[g + visibleItems - 1] - tops[g]);
-        }
-        ticker.style.height = windowHeight + 'px';
-
-        var step = 100 / n;
-        var frames = '';
-        for (var k = 0; k < n; k++) {
-          var start = (k * step).toFixed(2);
-          var hold = (k * step + step * 0.8).toFixed(2);
-          frames += start + '% { top: ' + (-tops[k]) + 'px; } ' + hold + '% { top: ' + (-tops[k]) + 'px; } ';
-        }
-        frames += '100% { top: ' + (-tops[n]) + 'px; }';
-
-        version++;
-        var name = 'ticker-auto-' + version;
-        style.textContent = '@keyframes ' + name + ' { ' + frames + ' }';
-        ul.style.animation = name + ' ' + (n * secondsPerItem) + 's linear infinite';
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initNewsTicker);
+      } else {
+        initNewsTicker();
       }
-
-      build();
-
-      // Headlines re-wrap when the window is resized, so measure again
-      var resizeTimer;
-      window.addEventListener('resize', function () {
-        clearTimeout(resizeTimer);
-        resizeTimer = setTimeout(build, 200);
-      });
-    });
+    })();
   </script>
 
 </body>
