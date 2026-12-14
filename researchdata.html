@@ -1,454 +1,488 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Research Databases | Academic Research</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Research Data | SMU Centre for Research on International Trade</title>
 
-<style>
-/* =========================
-   GENERAL STYLES
-========================= */
-:root {
-    --teal: #087e78;
-    --teal-dark: #06635f;
-    --teal-light: #15968e;
-    --background: #087e78;
-    --card: #096f69;
-    --text: #ffffff;
-    --muted: #e0f2f1;
-    --border: rgba(255,255,255,0.25);
-    --white: #ffffff;
-}
+    <style>
+        :root {
+            --primary-teal: #33869E;
+            --dark-teal: #00677F;
+            --light-teal: #D9EFF5;
+            --white: #FFFFFF;
+            --text-dark: #244B58;
+            --border: #D5E6EA;
+        }
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-body {
-    font-family: "Segoe UI", Arial, sans-serif;
-    background: var(--background);
-    color: var(--text);
-    line-height: 1.6;
-}
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: var(--white);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
 
-a {
-    text-decoration: none;
-    color: var(--white);
-}
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
 
-.container {
-    max-width: 1180px;
-    margin: auto;
-    padding: 0 24px;
-}
+        /* Hero section */
+        .hero {
+            background-color: var(--primary-teal);
+            color: var(--white);
+            padding: 55px 20px 60px;
+        }
 
-/* =========================
-   HERO SECTION
-========================= */
-.hero {
-    background: var(--teal-dark);
-    color: var(--white);
-    padding: 65px 0 60px;
-    border-bottom: 1px solid var(--border);
-}
+        .container {
+            max-width: 1420px;
+            margin: 0 auto;
+            width: 90%;
+        }
 
-.hero h1 {
-    font-size: 38px;
-    font-weight: 700;
-    margin-bottom: 15px;
-    color: var(--white);
-}
+        .breadcrumb {
+            font-size: 15px;
+            margin-bottom: 24px;
+            color: var(--white);
+        }
 
-.hero p {
-    color: var(--white);
-    max-width: 690px;
-    font-size: 16px;
-}
+        .breadcrumb a {
+            font-weight: 600;
+        }
 
-/* =========================
-   MAIN CONTENT
-========================= */
-main {
-    padding: 45px 0 70px;
-}
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
 
-/* =========================
-   DATABASE CARDS
-========================= */
-.database-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 20px;
-}
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
 
-.database-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 11px;
-    padding: 25px;
-    transition: transform 0.2s, box-shadow 0.2s;
-    display: flex;
-    flex-direction: column;
-}
+        .hero p {
+            max-width: 850px;
+            font-size: 17px;
+            color: var(--white);
+        }
 
-.database-card:hover {
-    transform: translateY(-3px);
-    background: var(--teal-light);
-    box-shadow: 0 8px 24px rgba(0,0,0,0.15);
-}
+        /* Main content */
+        .main-content {
+            padding: 55px 20px 70px;
+        }
 
-.card-top {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    margin-bottom: 18px;
-}
+        .section-heading {
+            margin-bottom: 30px;
+        }
 
-.database-icon {
-    width: 48px;
-    height: 48px;
-    background: rgba(255,255,255,0.15);
-    color: var(--white);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 15px;
-    font-weight: 700;
-    flex-shrink: 0;
-}
+        .section-heading h2 {
+            font-size: 27px;
+            color: var(--dark-teal);
+            margin-bottom: 8px;
+        }
 
-.card-number {
-    color: var(--muted);
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 1px;
-}
+        .section-heading p {
+            font-size: 16px;
+            color: #526D76;
+        }
 
-.database-card h3 {
-    font-size: 18px;
-    color: var(--white);
-    line-height: 1.4;
-    margin-top: 2px;
-}
+        /* Database grid */
+        .database-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 25px;
+        }
 
-.database-card .description {
-    font-size: 14px;
-    color: var(--white);
-    margin-bottom: 20px;
-    flex-grow: 1;
-}
+        /* Database cards */
+        .database-card {
+            background-color: var(--primary-teal);
+            color: var(--white);
+            border-radius: 8px;
+            padding: 30px;
+            border: 1px solid var(--primary-teal);
+            display: flex;
+            flex-direction: column;
+            min-height: 245px;
+            transition: background-color 0.25s ease,
+                        transform 0.25s ease,
+                        box-shadow 0.25s ease;
+        }
 
-/* =========================
-   TAGS
-========================= */
-.tags {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-    margin-bottom: 20px;
-}
+        .database-card:hover {
+            background-color: var(--dark-teal);
+            border-color: var(--dark-teal);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0, 70, 85, 0.15);
+        }
 
-.tag {
-    background: rgba(255,255,255,0.15);
-    color: var(--white);
-    font-size: 11px;
-    padding: 5px 10px;
-    border-radius: 4px;
-    border: 1px solid rgba(255,255,255,0.2);
-}
+        .database-card h3 {
+            font-size: 22px;
+            line-height: 1.4;
+            margin-bottom: 14px;
+            color: var(--white);
+        }
 
-/* =========================
-   CARD FOOTER
-========================= */
-.card-footer {
-    border-top: 1px solid var(--border);
-    padding-top: 15px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-}
+        .database-card p {
+            font-size: 15px;
+            line-height: 1.7;
+            color: var(--white);
+            margin-bottom: 22px;
+        }
 
-.card-type {
-    color: var(--muted);
-    font-size: 12px;
-}
+        /* Tags */
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: auto;
+            margin-bottom: 22px;
+        }
 
-.card-link {
-    color: var(--white);
-    font-size: 13px;
-    font-weight: 600;
-}
+        .tag {
+            display: inline-block;
+            background-color: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            color: var(--white);
+            padding: 5px 11px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
 
-.card-link:hover {
-    text-decoration: underline;
-    color: var(--white);
-}
+        /* Card links */
+        .card-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--white);
+            font-size: 14px;
+            font-weight: 700;
+            width: fit-content;
+        }
 
-/* =========================
-   FOOTER
-========================= */
-footer {
-    background: var(--teal-dark);
-    color: var(--white);
-    padding: 30px 0;
-    font-size: 13px;
-    border-top: 1px solid var(--border);
-}
+        .card-link:hover {
+            text-decoration: underline;
+        }
 
-.footer-content {
-    display: flex;
-    justify-content: space-between;
-    gap: 20px;
-}
+        .card-link span {
+            font-size: 18px;
+        }
 
-/* =========================
-   RESPONSIVE DESIGN
-========================= */
-@media (max-width: 768px) {
+        /* Information notice */
+        .notice {
+            background-color: var(--light-teal);
+            border: 1px solid #C5E2EA;
+            border-radius: 5px;
+            padding: 18px 25px;
+            text-align: center;
+            margin-top: 40px;
+            color: var(--dark-teal);
+            font-size: 15px;
+        }
 
-    .hero {
-        padding: 45px 0;
-    }
+        /* Footer */
+        .footer {
+            background-color: var(--dark-teal);
+            color: var(--white);
+            padding: 45px 20px;
+        }
 
-    .hero h1 {
-        font-size: 30px;
-    }
+        .footer-content {
+            max-width: 1420px;
+            width: 90%;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
 
-    .database-grid {
-        grid-template-columns: 1fr;
-    }
+        .footer h3 {
+            font-size: 17px;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+            color: var(--white);
+        }
 
-    .footer-content {
-        flex-direction: column;
-    }
-}
+        .footer p {
+            font-size: 14px;
+            line-height: 1.8;
+            color: var(--white);
+        }
 
-@media (max-width: 480px) {
+        .footer a {
+            color: var(--white);
+        }
 
-    .container {
-        padding: 0 16px;
-    }
+        .footer a:hover {
+            text-decoration: underline;
+        }
 
-    .database-card {
-        padding: 20px;
-    }
+        .footer-bottom {
+            max-width: 1420px;
+            width: 90%;
+            margin: 30px auto 0;
+            padding-top: 18px;
+            border-top: 1px solid rgba(255, 255, 255, 0.25);
+            font-size: 13px;
+            color: var(--white);
+        }
 
-    .database-card h3 {
-        font-size: 16px;
-    }
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .hero {
+                padding: 40px 15px;
+            }
 
-    .card-footer {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-}
-</style>
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero p {
+                font-size: 15px;
+            }
+
+            .database-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .database-card {
+                min-height: auto;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .main-content {
+                padding: 40px 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 30px;
+            }
+
+            .database-card {
+                padding: 23px;
+            }
+
+            .database-card h3 {
+                font-size: 19px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-<!-- HERO -->
-<section class="hero">
-    <div class="container">
-        <h1>Research Data Infrastructure</h1>
-        <p>
-            Explore databases compiled, integrated and maintained
-            to support research in innovation, technology,
-            international trade and economic networks.
-        </p>
-    </div>
-</section>
+    <!-- Hero section -->
+    <header class="hero">
+        <div class="container">
 
-<!-- MAIN CONTENT -->
-<main>
-<div class="container">
+            <div class="breadcrumb">
+                <a href="#">Home</a>
+                &nbsp;/&nbsp;
+                <a href="#">SMU Centre for Research on International Trade</a>
+                &nbsp;/&nbsp;
+                Data
+            </div>
 
-    <!-- DATABASE CARDS -->
-    <div class="database-grid">
+            <h1>Data</h1>
 
-        <!-- 1. CRIT PATENT DATA -->
-        <article class="database-card">
+            <p>
+                Explore research databases developed by the SMU Centre for
+                Research on International Trade. These datasets support
+                research in international trade, innovation, global firms,
+                technology and transportation networks.
+            </p>
 
-            <div class="card-top">
-                <div class="database-icon">PD</div>
+        </div>
+    </header>
 
-                <div>
-                    <div class="card-number">DATABASE 01</div>
+    <!-- Main content -->
+    <main class="main-content">
+        <div class="container">
+
+            <div class="section-heading">
+                <h2>Research Databases</h2>
+                <p>
+                    Browse our research databases and explore the data
+                    resources developed for academic research.
+                </p>
+            </div>
+
+            <div class="database-grid">
+
+                <!-- Database 1 -->
+                <article class="database-card">
                     <h3>CRIT Patent Data</h3>
-                </div>
-            </div>
 
-            <p class="description">
-                A structured patent database supporting research
-                on technological innovation, patent ownership
-                and intellectual property.
-            </p>
+                    <p>
+                        A structured patent database integrating patent
+                        information from multiple sources to support research
+                        on technological innovation, patent ownership and
+                        intellectual property.
+                    </p>
 
-            <div class="tags">
-                <span class="tag">Patents</span>
-                <span class="tag">Innovation</span>
-                <span class="tag">Technology</span>
-            </div>
+                    <div class="tags">
+                        <span class="tag">Patents</span>
+                        <span class="tag">Innovation</span>
+                        <span class="tag">Technology</span>
+                    </div>
 
-            <div class="card-footer">
-                <span class="card-type">Research Database</span>
-                <a href="crit-patent-data.html" class="card-link">
-                    Explore Database →
-                </a>
-            </div>
-        </article>
+                    <a href="crit-patent-data.html" class="card-link">
+                        Explore Database <span>→</span>
+                    </a>
+                </article>
 
-        <!-- 2. CRITER GLOBAL ENTITY DATA -->
-        <article class="database-card">
-
-            <div class="card-top">
-                <div class="database-icon">GE</div>
-
-                <div>
-                    <div class="card-number">DATABASE 02</div>
+                <!-- Database 2 -->
+                <article class="database-card">
                     <h3>CRITER Global Entity Data</h3>
-                </div>
-            </div>
 
-            <p class="description">
-                A global entity database integrating and resolving
-                company identities across heterogeneous data
-                sources and countries.
-            </p>
+                    <p>
+                        A global company-level database designed to integrate
+                        and resolve corporate identities across heterogeneous
+                        data sources, supporting research on firms and
+                        international business networks.
+                    </p>
 
-            <div class="tags">
-                <span class="tag">Global Companies</span>
-                <span class="tag">Entity Resolution</span>
-                <span class="tag">Business Data</span>
-            </div>
+                    <div class="tags">
+                        <span class="tag">Global Companies</span>
+                        <span class="tag">Entity Resolution</span>
+                        <span class="tag">Business Data</span>
+                    </div>
 
-            <div class="card-footer">
-                <span class="card-type">Research Database</span>
-                <a href="criter-global-entity-data.html"
-                   class="card-link">
-                    Explore Database →
-                </a>
-            </div>
-        </article>
+                    <a href="criter-global-entity-data.html" class="card-link">
+                        Explore Database <span>→</span>
+                    </a>
+                </article>
 
-        <!-- 3. TRUMP 2.0 TARIFF DATA -->
-        <article class="database-card">
-
-            <div class="card-top">
-                <div class="database-icon">TD</div>
-
-                <div>
-                    <div class="card-number">DATABASE 03</div>
+                <!-- Database 3 -->
+                <article class="database-card">
                     <h3>Trump 2.0 Tariff Data</h3>
-                </div>
-            </div>
 
-            <p class="description">
-                A structured compilation of tariff measures
-                and related trade policy information associated
-                with the Trump 2.0 administration.
-            </p>
+                    <p>
+                        A research dataset compiling tariff measures and
+                        related trade-policy information associated with
+                        the Trump 2.0 administration, supporting analysis
+                        of changing trade policies and international trade.
+                    </p>
 
-            <div class="tags">
-                <span class="tag">Trade Policy</span>
-                <span class="tag">Tariffs</span>
-                <span class="tag">International Trade</span>
-            </div>
+                    <div class="tags">
+                        <span class="tag">Trade Policy</span>
+                        <span class="tag">Tariffs</span>
+                        <span class="tag">International Trade</span>
+                    </div>
 
-            <div class="card-footer">
-                <span class="card-type">Research Database</span>
-                <a href="trump-tariff-data.html"
-                   class="card-link">
-                    Explore Database →
-                </a>
-            </div>
-        </article>
+                    <a href="trump-tariff-data.html" class="card-link">
+                        Explore Database <span>→</span>
+                    </a>
+                </article>
 
-        <!-- 4. TRANSPORTATION NETWORKS OF CHINA -->
-        <article class="database-card">
-
-            <div class="card-top">
-                <div class="database-icon">TN</div>
-
-                <div>
-                    <div class="card-number">DATABASE 04</div>
+                <!-- Database 4 -->
+                <article class="database-card">
                     <h3>Transportation Networks of China</h3>
-                </div>
-            </div>
 
-            <p class="description">
-                Road and railway transportation network datasets
-                covering China's transportation infrastructure.
-            </p>
+                    <p>
+                        A collection of transportation network datasets
+                        covering China's transport infrastructure,
+                        including road and railway networks, for
+                        geographical and network-based research.
+                    </p>
 
-            <div class="tags">
-                <span class="tag">Transportation</span>
-                <span class="tag">Railways</span>
-                <span class="tag">China</span>
-            </div>
+                    <div class="tags">
+                        <span class="tag">Transportation</span>
+                        <span class="tag">Railways</span>
+                        <span class="tag">China</span>
+                    </div>
 
-            <div class="card-footer">
-                <span class="card-type">External Research Resource</span>
-                <a
-                    href="https://github.com/malin84/transportation_networks_of_china/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="card-link">
-                    View Repository →
-                </a>
-            </div>
-        </article>
+                    <a
+                        href="https://github.com/malin84/transportation_networks_of_china/"
+                        class="card-link"
+                        target="_blank"
+                        rel="noopener noreferrer">
+                        View on GitHub <span>↗</span>
+                    </a>
+                </article>
 
-        <!-- 5. GLOBAL FIRM-TO-FIRM DIGITAL NETWORKS -->
-        <article class="database-card">
-
-            <div class="card-top">
-                <div class="database-icon">DN</div>
-
-                <div>
-                    <div class="card-number">DATABASE 05</div>
+                <!-- Database 5 -->
+                <article class="database-card">
                     <h3>Global Firm-to-Firm Digital Networks Data</h3>
-                </div>
+
+                    <p>
+                        A research dataset capturing digital connections
+                        and relationships between firms across countries,
+                        supporting the study of global firm networks and
+                        digital connectivity.
+                    </p>
+
+                    <div class="tags">
+                        <span class="tag">Digital Networks</span>
+                        <span class="tag">Global Firms</span>
+                        <span class="tag">Connectivity</span>
+                    </div>
+
+                    <a href="global-digital-networks.html" class="card-link">
+                        Explore Database <span>→</span>
+                    </a>
+                </article>
+
             </div>
 
-            <p class="description">
-                Data capturing digital connections and relationships
-                between firms across international business networks.
-            </p>
-
-            <div class="tags">
-                <span class="tag">Digital Networks</span>
-                <span class="tag">Global Firms</span>
-                <span class="tag">Connectivity</span>
+            <div class="notice">
+                Downloadable datasets and supplementary material will be
+                available here.
             </div>
 
-            <div class="card-footer">
-                <span class="card-type">Research Database</span>
-                <a href="global-digital-networks.html"
-                   class="card-link">
-                    Explore Database →
-                </a>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+
+        <div class="footer-content">
+
+            <div>
+                <h3>WHERE TO FIND US</h3>
+
+                <p>
+                    SMU Centre for Research on International Trade<br>
+                    Singapore Management University<br>
+                    90 Stamford Road, Level 6<br>
+                    Singapore 178903
+                </p>
             </div>
-        </article>
 
-    </div>
+            <div>
+                <h3>GET IN TOUCH</h3>
 
-</div>
-</main>
+                <p>
+                    Email:
+                    <a href="mailto:soetrade@smu.edu.sg">
+                        soetrade@smu.edu.sg
+                    </a>
+                    <br><br>
 
-<!-- FOOTER -->
-<footer>
-    <div class="container footer-content">
-        <div>Research Data Infrastructure</div>
-        <div>Academic Research | Data Resources</div>
-    </div>
-</footer>
+                    Tel:<br>
+                    +65 6828 0830 (CHANG Pao-Li)<br>
+                    +65 6828 0876 (MA Lin)
+                </p>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            © SMU Centre for Research on International Trade
+        </div>
+
+    </footer>
 
 </body>
 </html>
